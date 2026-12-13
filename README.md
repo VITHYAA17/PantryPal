@@ -69,15 +69,13 @@ The server tests exercise validation, normalization, and expiry-date boundaries 
 
 After starting the app, add an item such as “Oat milk” with a best-by date within the next week. Confirm that it appears in the list and “Expiring soon” filter, update its details, search by name, and remove it. The app’s illustrated dashboard and item cards serve as the visual walkthrough; no externally hosted demo or screenshot is included in this source-only workspace.
 
-## AI development experience — Code0
+## AI development experience — CodeZero
 
-Code0 is installed in the local VS Code environment, but its chat/assist commands were not accessible to this development session. No Code0-assisted actions are claimed here. To complete this part of the assessment, use Code0 locally for 3–5 of the activities below, then replace this note with the actual prompts, assistance received, independent checks, and outcomes:
+CodeZero was used to explain the application's React form → Express API → MongoDB → UI data flow. Its explanation correctly identified the form submission handlers, API wrapper, Express routes, Mongoose model, and refresh after successful writes.
 
-1. Ask Code0 to explain the client → API → MongoDB data flow; independently verify its explanation against `client/src/api.js`, `server/src/routes/items.js`, and `server/src/models/PantryItem.js`.
-2. Ask Code0 to review item validation and expiry-date boundary behavior; run `npm test` and verify the seven-day boundary and invalid-date cases.
-3. Ask Code0 to help implement or review the pantry item form and CRUD flows; manually create, edit, search, filter, and delete an item in the running app.
-4. Ask Code0 to inspect API error handling; verify malformed JSON, invalid fields, unknown IDs, and a disconnected API produce useful responses.
-5. Ask Code0 to suggest a refactor or accessibility improvement; inspect the diff, run `npm run build`, and verify the affected interaction using keyboard navigation and a browser.
+**Independent verification and correction:** I checked the explanation against `client/src/App.jsx`, `client/src/api.js`, `server/src/app.js`, `server/src/routes/items.js`, and `server/src/models/PantryItem.js`. The React form calls the API wrapper for create, update, and delete; successful writes reload the list. The API routes validate item data and call the Mongoose model for persistence. One distinction: although the server's `GET /api/items` route supports search/category/status query filters, the current React UI calls `api.listItems({})` and applies search, category, and status filtering to the fetched list in the browser. CodeZero described the server's available capability but did not distinguish it from the UI's current filtering path.
+
+This is one completed CodeZero activity. The other development activities and their results will be added only if they are actually performed and independently checked.
 
 ## Known limitations
 
