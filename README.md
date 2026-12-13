@@ -71,7 +71,7 @@ After starting the app, add an item such as “Oat milk” with a best-by date w
 
 ## AI development experience — Code0
 
-The requested Code0 VS Code extension was not available to this development session, so no Code0-assisted actions are claimed here. Before submission, use the Code0 extension to carry out and verify 3–5 of the activities below, then replace this note with the actual prompts, assistance received, independent checks, and outcomes:
+Code0 is installed in the local VS Code environment, but its chat/assist commands were not accessible to this development session. No Code0-assisted actions are claimed here. To complete this part of the assessment, use Code0 locally for 3–5 of the activities below, then replace this note with the actual prompts, assistance received, independent checks, and outcomes:
 
 1. Ask Code0 to explain the client → API → MongoDB data flow; independently verify its explanation against `client/src/api.js`, `server/src/routes/items.js`, and `server/src/models/PantryItem.js`.
 2. Ask Code0 to review item validation and expiry-date boundary behavior; run `npm test` and verify the seven-day boundary and invalid-date cases.
