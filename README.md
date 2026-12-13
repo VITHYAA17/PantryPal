@@ -75,7 +75,13 @@ CodeZero was used to explain the application's React form → Express API → Mo
 
 **Independent verification and correction:** I checked the explanation against `client/src/App.jsx`, `client/src/api.js`, `server/src/app.js`, `server/src/routes/items.js`, and `server/src/models/PantryItem.js`. The React form calls the API wrapper for create, update, and delete; successful writes reload the list. The API routes validate item data and call the Mongoose model for persistence. One distinction: although the server's `GET /api/items` route supports search/category/status query filters, the current React UI calls `api.listItems({})` and applies search, category, and status filtering to the fetched list in the browser. CodeZero described the server's available capability but did not distinguish it from the UI's current filtering path.
 
-This is one completed CodeZero activity. The other development activities and their results will be added only if they are actually performed and independently checked.
+CodeZero was also asked to review item validation and expiry-date handling, identify concrete edge cases, and suggest focused tests without changing code.
+
+**Independent verification and findings:** I checked its claims against the client form, API wrapper, Zod schema, Mongoose model, server status helper, and route handlers, then reran `npm test` (4 tests passed). The API validates real `YYYY-MM-DD` dates, while the Mongoose schema itself has no date validator; malformed dates written outside the API could therefore be stored and later misclassified. The client and server both calculate expiry boundaries using UTC date keys, and the server's `expiring` filter corresponds to the client's combined today/soon items. The client currently filters its already-fetched items locally, so the server filter and search-length limit are not used by that screen. Existing tests cover representative invalid input and the inclusive seven-day boundary; quantity/name/unit/notes boundaries, leap dates, regex escaping, and database-backed CRUD remain possible focused test cases.
+
+**Correction to CodeZero's recommendation:** `formatDate` constructs a local-midnight date from the date-only value, which displays that same calendar day in the user's locale. Simply changing it to `T00:00:00Z` can instead display the previous day in time zones west of UTC. Any UTC-based display change must also explicitly format in UTC; a focused timezone test should protect the intended calendar date. No application code was changed as part of this review.
+
+Two CodeZero activities are now documented; any further activities and results will be added only if actually performed and independently checked.
 
 ## Known limitations
 
