@@ -40,3 +40,58 @@ test('health and API validation errors use predictable response shapes', async (
   assert.equal(missingRoute.status, 404);
   assert.deepEqual(await missingRoute.json(), { error: 'Route not found.' });
 });
+
+test('POST /api/items with malformed JSON body returns 400 with JSON error', async () => {
+  const res = await fetch(`${baseUrl}/api/items`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{invalid json'
+  });
+  assert.equal(res.status, 400);
+  const body = await res.text();
+  assert.equal(body, JSON.stringify({ error: 'Request body must be valid JSON.' }));
+});
+
+test('POST /api/items with empty body returns field-level details for all required fields', async () => {
+  const res = await fetch(`${baseUrl}/api/items`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({})
+  });
+  assert.equal(res.status, 400);
+  const body = await res.text();
+  assert.ok(body.includes('name'), body);
+  assert.ok(body.includes('category'), body);
+  assert.ok(body.includes('quantity'), body);
+  assert.ok(body.includes('unit'), body);
+  assert.ok(body.includes('expiryDate'), body);
+});
+
+test('GET /api/items?category=Unknown returns 400', async () => {
+  const res = await fetch(`${baseUrl}/api/items?category=Unknown`);
+  assert.equal(res.status, 400);
+  assert.deepEqual(await res.json(), { error: 'Invalid pantry category.' });
+});
+
+test('GET /api/items?search longer than 100 chars returns 400', async () => {
+  const res = await fetch(`${baseUrl}/api/items?search=${'a'.repeat(101)}`);
+  assert.equal(res.status, 400);
+  assert.deepEqual(await res.json(), { error: 'Search must be a string of at most 100 characters.' });
+});
+
+test('PATCH /api/items/:id validates payload before DB lookup (valid-format unknown id)', async () => {
+  const res = await fetch(`${baseUrl}/api/items/507f1f77bcf86cd799439011`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'x',
+      category: 'Produce',
+      quantity: 1,
+      unit: 'u',
+      expiryDate: '2030-01-01'
+    })
+  });
+  assert.equal(res.status, 400);
+  const text = await res.text();
+  assert.ok(text.includes('Name must be at least 2 characters'), text);
+});

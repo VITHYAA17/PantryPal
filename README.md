@@ -81,7 +81,11 @@ CodeZero was also asked to review item validation and expiry-date handling, iden
 
 **Correction to CodeZero's recommendation:** `formatDate` constructs a local-midnight date from the date-only value, which displays that same calendar day in the user's locale. Simply changing it to `T00:00:00Z` can instead display the previous day in time zones west of UTC. Any UTC-based display change must also explicitly format in UTC; a focused timezone test should protect the intended calendar date. No application code was changed as part of this review.
 
-Two CodeZero activities are now documented; any further activities and results will be added only if actually performed and independently checked.
+CodeZero was then asked to suggest focused API tests for validation/error paths that do not need a database. The test suite was expanded in `server/test/api.test.js` to cover malformed JSON, an empty item body with field-level errors, an unknown category, an overlong search query, and validation occurring before a database lookup.
+
+**Independent verification and scope:** I reviewed the test file and ran `npm test`; all 9 tests passed. These cases exercise real HTTP requests against an ephemeral Express server and return before database operations. The PATCH test deliberately sends invalid item data with a syntactically valid ObjectId; it verifies validation ordering, **not** the 404 behavior for a valid item payload and a nonexistent database record. That not-found path still needs a MongoDB-backed test. No production application code was changed for this test activity.
+
+Three CodeZero activities are now documented. Any further activities and results will be added only if actually performed and independently checked.
 
 ## Known limitations
 
