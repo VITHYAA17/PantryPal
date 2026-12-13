@@ -85,7 +85,13 @@ CodeZero was then asked to suggest focused API tests for validation/error paths 
 
 **Independent verification and scope:** I reviewed the test file and ran `npm test`; all 9 tests passed. These cases exercise real HTTP requests against an ephemeral Express server and return before database operations. The PATCH test deliberately sends invalid item data with a syntactically valid ObjectId; it verifies validation ordering, **not** the 404 behavior for a valid item payload and a nonexistent database record. That not-found path still needs a MongoDB-backed test. No production application code was changed for this test activity.
 
-Three CodeZero activities are now documented. Any further activities and results will be added only if actually performed and independently checked.
+CodeZero was also asked to review keyboard accessibility and small-screen usability, identify concrete issues first, and suggest focused fixes. Its review called out missing skip navigation and focus styles, unlabeled mobile filter buttons, small touch targets, decorative emoji announcements, reduced-motion support, narrow-screen layout, and incomplete modal keyboard handling.
+
+**Independent verification and outcome:** I reviewed the actual changes in `client/src/App.jsx` and `client/src/styles.css`, ran `npm test` (9 passed) and `npm run build` (passed), and used the browser at 320px width to check there was no horizontal overflow and the mobile filter buttons retained accessible names. I opened the add-item dialog using the keyboard and verified focus moves into the form, Tab returns focus to the dialog if it is moved outside, Shift+Tab wraps within the dialog, Escape closes it, and focus returns to the invoking button.
+
+That browser check exposed two issues not caught by the build: the JSX development server threw `React is not defined`, and the modal focus effect saved/restored focus incorrectly and initially focused the Close button instead of the form. I fixed the React import, made the dialog focus its first form input, capture the invoking element before opening, restore it on every close path (including successful submit), and pull outside focus back into the dialog. I also removed a CSS rule that suppressed the focus indicator on the skip link's main-content target. The API was not running during the browser smoke check, so its expected connection error appeared; database-backed flows were not part of this accessibility check.
+
+Four CodeZero activities are now documented. Any further activities and results will be added only if actually performed and independently checked.
 
 ## Known limitations
 
