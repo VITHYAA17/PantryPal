@@ -91,7 +91,11 @@ CodeZero was also asked to review keyboard accessibility and small-screen usabil
 
 That browser check exposed two issues not caught by the build: the JSX development server threw `React is not defined`, and the modal focus effect saved/restored focus incorrectly and initially focused the Close button instead of the form. I fixed the React import, made the dialog focus its first form input, capture the invoking element before opening, restore it on every close path (including successful submit), and pull outside focus back into the dialog. I also removed a CSS rule that suppressed the focus indicator on the skip link's main-content target. The API was not running during the browser smoke check, so its expected connection error appeared; database-backed flows were not part of this accessibility check.
 
-Four CodeZero activities are now documented. Any further activities and results will be added only if actually performed and independently checked.
+CodeZero was then asked to re-audit the remaining small-screen accessibility issues and recommend focused fixes. The follow-up covered the skip-link focus ring, clear-search focus loss, modal background scrolling, mobile control sizes, badge positioning, and narrow-screen layout.
+
+**Independent verification and outcome:** I checked the updated source, ran `npm test` (9 passed) and `npm run build` (passed), and used the browser at a 320px viewport. The navigation buttons, primary actions, search row, and category filter measured at least 44px high, and the document did not overflow horizontally. Clearing a non-empty search left the search input focused. Opening the dialog set body overflow to `hidden`; closing it with a dispatched Escape keydown removed the dialog and restored the prior overflow value. The browser's simulated physical Escape key press did not trigger consistently, so physical-keyboard Escape behavior still deserves a manual browser check. No item records were available in the running browser because the API/MongoDB service was offline, so item-card action dimensions and database-backed flows were not verified in this pass.
+
+Five CodeZero activities are now documented. Any further activities and results will be added only if actually performed and independently checked.
 
 ## Known limitations
 

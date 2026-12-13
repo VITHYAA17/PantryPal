@@ -48,6 +48,7 @@ function App() {
   const [notice, setNotice] = useState('');
   const lastFocusedRef = useRef(null);
   const modalRef = useRef(null);
+  const searchRef = useRef(null);
 
   const loadItems = useCallback(async () => {
     setLoading(true);
@@ -75,7 +76,12 @@ function App() {
     if (!modalOpen) return;
     const onKey = (e) => { if (e.key === 'Escape') closeModal(); };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [modalOpen, closeModal]);
 
   useEffect(() => {
@@ -210,7 +216,7 @@ function App() {
 
           <div className="inventory-header"><div><div className="eyebrow"><span className="eyebrow-line" aria-hidden="true" /> THE GOOD STUFF</div><h2>Your pantry <span>list</span></h2></div><button type="button" className="primary-button" onClick={openCreate}><Icon name="plus" size={17} /> Add an item</button></div>
           <div className="toolbar">
-            <label className="search-box"><Icon name="search" size={18} /><span className="visually-hidden">Search pantry</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find something..." aria-label="Search pantry" />{query && <button type="button" className="clear-search" onClick={() => setQuery('')} aria-label="Clear search"><Icon name="close" size={14} /></button>}</label>
+            <label className="search-box"><Icon name="search" size={18} /><span className="visually-hidden">Search pantry</span><input ref={searchRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find something..." aria-label="Search pantry" />{query && <button type="button" className="clear-search" onClick={() => { setQuery(''); searchRef.current?.focus(); }} aria-label="Clear search"><Icon name="close" size={14} /></button>}</label>
             <label className="category-select-label"><span aria-hidden="true">Category</span><span className="visually-hidden">Filter by category</span><select value={category} onChange={(event) => setCategory(event.target.value)} aria-label="Filter by category"><option>All categories</option>{categories.map((option) => <option key={option}>{option}</option>)}</select></label>
             <span className="item-total" aria-live="polite">{visibleItems.length} {visibleItems.length === 1 ? 'item' : 'items'}</span>
           </div>
